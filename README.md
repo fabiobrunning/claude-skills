@@ -25,3 +25,4 @@ Para valer só em um projeto, copie para `.claude/skills/` dentro dele.
 
 - Node 18 ou mais novo, para os scripts.
 - `OPENAI_API_KEY` no ambiente ou em um `.env`, para gerar as imagens. Sem a chave, a skill entrega o `storyboard.md` e os prompts, e as imagens podem ser geradas depois.
+- O `gerar-take.mjs` tem 7 travas: exige aprovação, um storyboard válido, nenhum dado não confirmado e quadros iguais aos do `.md`; avisa sobre legenda longa; guarda a versão anterior da imagem; e limita a 3 gerações por take. Para testar as travas sem chamar a API: `node storyboard/scripts/teste-travas.mjs`.

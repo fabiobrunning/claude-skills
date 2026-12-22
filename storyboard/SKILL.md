@@ -88,16 +88,27 @@ O validador confere a numeração, os tempos, as células vazias, um prompt para
 
 ## Passo 3. Mostrar antes de desenhar
 
-Mostre as tabelas dos takes e os `[CONFIRMAR]` em aberto, e pergunte se pode gerar as imagens. Ajustar texto é barato; regerar imagem não é. Só pule esta pausa se a pessoa já tiver mandado seguir direto.
+Mostre as tabelas dos takes e os `[CONFIRMAR]` em aberto, e pergunte se pode gerar as imagens. Ajustar texto é barato; regerar imagem não é. O script de imagem só roda com `--aprovado`, e essa flag significa que a pessoa viu as tabelas e deu o ok. Se ela mandou seguir direto desde o início, isso já conta como ok.
 
 ## Passo 4. Gerar uma imagem por take
 
-Escreva o prompt de cada take seguindo `references/prompt-imagem.md` e salve em `<pasta>/prompts/take-NN.txt`. O prompt é curto: a faixa do take, os quadros e uma linha de desenho por quadro. Depois gere:
+Escreva o prompt de cada take seguindo `references/prompt-imagem.md` e salve em `<pasta>/prompts/take-NN.txt`. O prompt é curto: a faixa do take, os quadros e uma linha de desenho por quadro. O formato das linhas dos quadros é fixo, porque o script o compara com o .md. Antes de gerar, teste com `--dry-run`, que roda todas as travas sem gastar nada:
 
 ```bash
-node <skill>/scripts/gerar-take.mjs --prompt <pasta>/prompts/take-01.txt --out <pasta>/takes/take-01.png
-node <skill>/scripts/gerar-take.mjs --prompt <pasta>/prompts/take-02.txt --out <pasta>/takes/take-02.png --ref <pasta>/takes/take-01.png
+node <skill>/scripts/gerar-take.mjs --prompt <pasta>/prompts/take-01.txt --out <pasta>/takes/take-01.png --dry-run
+node <skill>/scripts/gerar-take.mjs --prompt <pasta>/prompts/take-01.txt --out <pasta>/takes/take-01.png --aprovado
+node <skill>/scripts/gerar-take.mjs --prompt <pasta>/prompts/take-02.txt --out <pasta>/takes/take-02.png --ref <pasta>/takes/take-01.png --aprovado
 ```
+
+O script se recusa a gerar quando:
+
+1. falta `--aprovado`;
+2. o `storyboard.md` não passa no validador;
+3. o prompt tem um dado não confirmado, como `[CONFIRMAR…]` ou `[TELEFONE]`;
+4. os números ou os tempos dos quadros não batem com a tabela do take, ou falta algum quadro;
+5. o take já foi gerado 3 vezes. Acima disso, só com `--forcar`.
+
+Ele também avisa quando uma legenda passa de 4 palavras. E nunca sobrescreve uma imagem: a anterior vira `take-01.v1.png`. Quando o script recusar, corrija o que ele apontou. Não tente contornar a trava.
 
 O `--ref` com o take 1 mantém o mesmo traço nos takes seguintes. O script lê a `OPENAI_API_KEY` do ambiente, do primeiro `.env` que achar subindo de pasta ou de `~/.env`. Se a chave faltar, diga à pessoa para preenchê-la no `.env`. Nunca peça a chave no chat. Mesmo sem as imagens, o .md fica pronto e completo.
 
@@ -105,17 +116,21 @@ Se a pessoa forneceu um logo e ele deve aparecer no vídeo, passe o arquivo tamb
 
 ## Passo 5. Conferir cada imagem
 
-Abra cada PNG com a ferramenta Read e confira:
+Depois de gerar, o script imprime uma lista de conferência. Abra a imagem, olhe e confira item por item:
 
 - a quantidade de quadros, os números e os tempos;
 - a ortografia das legendas, que é o erro mais comum;
 - se algum dado inventado apareceu;
 - se cada desenho corresponde ao "O que se vê".
 
-Se algo estiver errado, encurte o prompt e gere de novo. Duas tentativas por take costumam bastar.
+Se algo estiver errado, encurte o prompt e gere de novo. Se o mesmo texto continuar saindo errado, tire-o da imagem: ele já está no .md.
 
 ## Passo 6. Entregar
 
 Diga à pessoa onde está a pasta (`storyboard.md`, `takes/`, `prompts/`), quantos takes, quadros e segundos o vídeo tem, qual estilo de resultado foi usado e o que ainda falta confirmar.
 
 Para mudar um quadro depois, edite a linha da tabela e o prompt dele, valide e regere só a imagem daquele take.
+
+## Manutenção
+
+Ao mudar os scripts, rode `node <skill>/scripts/teste-travas.mjs`. Ele testa as travas sem chamar a API.

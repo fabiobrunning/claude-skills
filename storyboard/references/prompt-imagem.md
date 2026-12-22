@@ -23,6 +23,8 @@ Below: exactly <Q> <vertical 9:16 | horizontal 16:9> panels in one row, left to 
 No other text. Spell the Portuguese text exactly as written, with accents.
 ```
 
+As linhas dos quadros seguem **exatamente** o formato `NN · "início - fim" · desenho · legendas`, com os mesmos números e tempos da tabela do .md, porque o `gerar-take.mjs` compara as duas coisas e se recusa a gerar se não baterem. O mesmo vale para a faixa do topo: `"N. NOME (início - fim)"`.
+
 Para o último quadro do take, ou quando a passagem importar, troque a segunda linha da legenda por `"Transição: <corte seco | fusão | …>"`.
 
 ## Takes com mais de 6 quadros
