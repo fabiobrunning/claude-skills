@@ -1,5 +1,5 @@
 /**
- * Funções compartilhadas por validar.mjs, gerar-take.mjs e separar-takes.mjs.
+ * Funções compartilhadas por validar.mjs, preparar-take.mjs e separar-takes.mjs.
  *
  *   lerStoryboard(caminho)            → { erros, avisos, duracao, resultado, formato, takes, pendencias, linhas, cabecalhoFim }
  *   checarPromptImagem(texto, take)   → { erros, avisos, quadros }

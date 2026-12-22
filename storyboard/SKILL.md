@@ -1,6 +1,6 @@
 ---
 name: storyboard
-description: Transforma uma ideia de vídeo que está na cabeça de alguém em um storyboard que qualquer pessoa entende, para gerar o vídeo por IA ou para filmar. O vídeo é dividido em takes, que são trechos definidos por quem traz a ideia (por exemplo, 3 takes de 10 s). Cada take é independente e pode ser enviado sozinho. Para cada take saem uma folha desenhada a lápis pelo GPT, com quadros P01, P02… (cabeçalho com número, tempo e tipo de plano, desenho detalhado e uma frase curta escrita à mão dizendo o que acontece), e um arquivo .md com a tabela dos quadros e um prompt de vídeo com batidas cronometradas, no estilo do resultado final (realista, animação 3D, anime, desenho 2D ou motion graphics), pronto para Kling, Veo, Sora ou Runway. Use sempre que alguém pedir storyboard, roteiro visual, decupagem, shot list, plano de filmagem, "como seria cada cena", "desenha os takes", "monta as cenas do vídeo", roteiro de comercial, institucional, imobiliário, reels, anúncio ou painel de LED, ou quiser preparar prompts para gerar vídeo por IA a partir de uma ideia, mesmo que não use a palavra storyboard.
+description: Transforma uma ideia de vídeo que está na cabeça de alguém em um storyboard que qualquer pessoa entende, para gerar o vídeo por IA ou para filmar. O vídeo é dividido em takes, que são trechos definidos por quem traz a ideia (por exemplo, 3 takes de 10 s). Cada take é independente e pode ser enviado sozinho. Para cada take saem uma folha desenhada a lápis no ChatGPT, a partir de um prompt pronto para colar, com quadros P01, P02… (cabeçalho com número, tempo e tipo de plano, desenho detalhado e uma frase curta escrita à mão dizendo o que acontece), e um arquivo .md com a tabela dos quadros e um prompt de vídeo com batidas cronometradas, no estilo do resultado final (realista, animação 3D, anime, desenho 2D ou motion graphics), pronto para Kling, Veo, Sora ou Runway. Use sempre que alguém pedir storyboard, roteiro visual, decupagem, shot list, plano de filmagem, "como seria cada cena", "desenha os takes", "monta as cenas do vídeo", roteiro de comercial, institucional, imobiliário, reels, anúncio ou painel de LED, ou quiser preparar prompts para gerar vídeo por IA a partir de uma ideia, mesmo que não use a palavra storyboard.
 ---
 
 # Storyboard
@@ -11,7 +11,7 @@ O storyboard tira a ideia da cabeça de quem a teve e a coloca numa forma que ou
 
 Para cada take saem duas entregas, que se completam:
 
-1. **A folha do take** (`takes/take-NN.png`). É um storyboard desenhado a lápis e nanquim, com detalhe e proporção reais. Cada quadro é um cartão:
+1. **A folha do take** (`takes/take-NN.png`). É um storyboard desenhado a lápis e nanquim, gerado no ChatGPT com o prompt que a skill prepara, com detalhe e proporção reais. Cada quadro é um cartão:
    - **Cabeçalho:** `P01 · 0s–1,5s` e o tipo de plano (`PLANO GERAL`, `CLOSE`…).
    - **Desenho:** a composição do quadro.
    - **Legenda:** uma frase curta, escrita à mão, dizendo o que acontece na cena e, quando importa, como ela passa para a próxima.
@@ -103,33 +103,41 @@ O `separar-takes.mjs` só roda com o storyboard aprovado. Ele grava `takes/take-
 
 ## Passo 3. Mostrar antes de desenhar
 
-Mostre as tabelas dos takes e os `[CONFIRMAR]` em aberto, e pergunte se pode gerar as folhas. Ajustar texto é barato; regerar imagem não é. O script de imagem só roda com `--aprovado`, e essa flag significa que a pessoa viu as tabelas e deu o ok. Se ela mandou seguir direto desde o início, isso já conta como ok.
+Mostre as tabelas dos takes e os `[CONFIRMAR]` em aberto, e pergunte se pode preparar as folhas. Ajustar texto antes custa menos que redesenhar depois. Se a pessoa mandou seguir direto desde o início, isso já conta como ok.
 
-## Passo 4. Desenhar uma folha por take
+## Passo 4. Preparar o prompt de cada folha
 
-Escreva o prompt de cada folha seguindo `references/prompt-imagem.md` e salve em `<pasta>/prompts/take-NN.txt`. É uma linha por quadro, num formato fixo, e o tamanho da folha depende da quantidade de quadros (está na tabela "Grade" desse arquivo). Antes de gerar, teste com `--dry-run`, que roda todas as travas sem gastar nada:
+As folhas são desenhadas **no ChatGPT**, e não por uma API. Para cada take, a skill entrega um prompt conferido, pronto para colar.
+
+Escreva o prompt seguindo `references/prompt-imagem.md` e salve em `<pasta>/prompts/take-NN.txt`. É uma linha por quadro, num formato fixo, e a orientação da folha (`portrait sheet` ou `landscape sheet`) depende da quantidade de quadros; está na tabela "Grade" desse arquivo. Depois confira:
 
 ```bash
-node <skill>/scripts/gerar-take.mjs --prompt <pasta>/prompts/take-01.txt --out <pasta>/takes/take-01.png --dry-run
-node <skill>/scripts/gerar-take.mjs --prompt <pasta>/prompts/take-01.txt --out <pasta>/takes/take-01.png --aprovado
-node <skill>/scripts/gerar-take.mjs --prompt <pasta>/prompts/take-02.txt --out <pasta>/takes/take-02.png --ref <pasta>/takes/take-01.png --aprovado
+node <skill>/scripts/preparar-take.mjs <pasta>/prompts/take-01.txt --copiar
 ```
 
-O script se recusa a gerar quando:
+O script só libera o prompt quando:
 
-1. falta `--aprovado`;
-2. o `storyboard.md` não passa no validador;
-3. o prompt tem um dado não confirmado (`[CONFIRMAR…]`, `[TELEFONE]`…);
-4. os quadros, os tempos ou o título não batem com o take no .md, ou falta algum quadro;
-5. o take já foi desenhado 3 vezes. Acima disso, só com `--forcar`.
+1. o `storyboard.md` passa no validador;
+2. não há dado não confirmado (`[CONFIRMAR…]`, `[TELEFONE]`…);
+3. os quadros, os tempos e o título batem com o take no .md, sem faltar nenhum quadro;
+4. a orientação da folha bate com a grade.
 
-Ele também avisa quando uma legenda passa de 12 palavras. E nunca sobrescreve uma folha: a anterior vira `take-01.v1.png`. Quando ele recusar, corrija o que foi apontado. Não tente contornar a trava.
+Ele avisa quando uma legenda passa de 12 palavras. Quando recusar, corrija o que foi apontado. Não entregue um prompt que o script recusou.
 
-O `--ref` com a folha do take 1 mantém o mesmo traço, as mesmas pessoas e o mesmo cenário nos takes seguintes. O script lê a `OPENAI_API_KEY` do ambiente, do primeiro `.env` que achar subindo de pasta ou de `~/.env`. Se a chave faltar, diga à pessoa para preenchê-la no `.env`. Nunca peça a chave no chat. Sem as folhas, os textos dos takes já ficam prontos e completos.
+Com `--copiar`, o prompt vai para a área de transferência. O script também imprime o passo a passo para o ChatGPT:
+
+1. Abra uma conversa nova.
+2. Do take 2 em diante, anexe a folha do take 1 (`takes/take-01.png`), para manter o traço, as pessoas e o cenário.
+3. Cole o prompt e envie.
+4. Baixe a imagem e salve como `takes/take-NN.png`.
+
+Se a pessoa enviou um logo que aparece no vídeo, diga a ela para anexar o arquivo também.
+
+Se você estiver rodando dentro de uma ferramenta que gera imagem, como o próprio ChatGPT, gere a folha ali mesmo com o prompt conferido.
 
 ## Passo 5. Conferir cada folha
 
-Depois de gerar, o script imprime uma lista de conferência. Abra a imagem, olhe e confira item por item:
+Quando a pessoa trouxer a folha, salva em `takes/` ou colada na conversa, olhe a imagem e confira com ela:
 
 - os cartões, os números, os tempos e os tipos de plano;
 - a ortografia das legendas, que é o erro mais comum;
@@ -137,7 +145,7 @@ Depois de gerar, o script imprime uma lista de conferência. Abra a imagem, olhe
 - se cada desenho corresponde ao "O que se vê";
 - se as pessoas são as mesmas da folha do take 1.
 
-Se algo estiver errado, ajuste o prompt e gere de novo. Se a mesma legenda continuar saindo errada, encurte a frase.
+Se algo estiver errado, escreva a correção pronta para ela colar na mesma conversa do ChatGPT. Por exemplo: "Corrija só a legenda do P03 para: A parede da direita forma o L". Isso costuma resolver mais rápido que gerar tudo de novo.
 
 ## Passo 6. Entregar
 
@@ -145,12 +153,13 @@ Diga à pessoa:
 
 - onde está a pasta;
 - que cada take tem um par pronto para enviar sozinho: `takes/take-NN.png` e `takes/take-NN.md`;
+- que os prompts das folhas estão em `prompts/`, se alguma ainda não tiver sido desenhada;
 - quantos takes, quadros e segundos o vídeo tem;
 - qual estilo de resultado foi usado;
 - o que ainda falta confirmar.
 
-Para mudar um quadro depois, edite o `storyboard.md`, valide, rode o `separar-takes.mjs` de novo e regere só a folha daquele take.
+Para mudar um quadro depois, edite o `storyboard.md`, valide, rode o `separar-takes.mjs` de novo e refaça só a folha daquele take.
 
 ## Manutenção
 
-Ao mudar os scripts, rode `node <skill>/scripts/teste-travas.mjs`. Ele testa as travas sem chamar a API.
+Ao mudar os scripts, rode `node <skill>/scripts/teste-travas.mjs`.

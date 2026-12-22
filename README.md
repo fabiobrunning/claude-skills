@@ -4,7 +4,7 @@ Skills para agentes de IA, no formato aberto de Agent Skills: uma pasta com `SKI
 
 | Skill | O que faz |
 |---|---|
-| [`storyboard`](storyboard/) | Transforma uma ideia de vídeo em storyboard dividido em takes independentes. Cada take tem uma folha desenhada a lápis pelo GPT, com cartões P01, P02… (número, tempo, tipo de plano, desenho e uma frase escrita à mão), e um `.md` próprio com a tabela dos quadros e um prompt de vídeo com batidas cronometradas, no estilo escolhido (realista, 3D, anime, 2D ou motion graphics). |
+| [`storyboard`](storyboard/) | Transforma uma ideia de vídeo em storyboard dividido em takes independentes. Cada take tem uma folha desenhada a lápis no ChatGPT, a partir de um prompt pronto para colar, com cartões P01, P02… (número, tempo, tipo de plano, desenho e uma frase escrita à mão), e um `.md` próprio com a tabela dos quadros e um prompt de vídeo com batidas cronometradas, no estilo escolhido (realista, 3D, anime, 2D ou motion graphics). |
 
 ## Como instalar
 
@@ -24,6 +24,7 @@ Para valer só em um projeto, copie para `.claude/skills/` dentro dele.
 ## Requisitos da skill storyboard
 
 - Node 18 ou mais novo, para os scripts.
-- `OPENAI_API_KEY` no ambiente ou em um `.env`, para gerar as imagens. Sem a chave, a skill entrega o `storyboard.md` e os prompts, e as imagens podem ser geradas depois.
-- `separar-takes.mjs` grava um `takes/take-NN.md` por take, para enviar cada trecho sozinho.
-- O `gerar-take.mjs` tem 7 travas: exige aprovação, um storyboard válido, nenhum dado não confirmado e quadros iguais aos do `.md`; avisa sobre legenda longa; guarda a versão anterior da imagem; e limita a 3 gerações por take. Para testar as travas sem chamar a API: `node storyboard/scripts/teste-travas.mjs`.
+- Nenhuma chave de API. As folhas dos takes são desenhadas no ChatGPT: a skill prepara um prompt conferido para cada take, pronto para colar.
+- `validar.mjs` confere o `storyboard.md`. `separar-takes.mjs` grava um `takes/take-NN.md` por take, para enviar cada trecho sozinho.
+- `preparar-take.mjs` só libera o prompt de uma folha quando: o storyboard é válido; não há dado não confirmado; quadros, tempos e título batem com o `.md`; e a orientação da folha está certa. Com `--copiar`, o prompt vai para a área de transferência.
+- Testes: `node storyboard/scripts/teste-travas.mjs`.

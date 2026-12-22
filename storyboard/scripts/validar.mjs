@@ -5,7 +5,7 @@
  *   node validar.mjs <storyboard.md>
  *
  * Erros reprovam (código de saída 1). Avisos não reprovam.
- * As regras estão em lib/storyboard.mjs, que gerar-take.mjs também usa.
+ * As regras estão em lib/storyboard.mjs, que preparar-take.mjs e separar-takes.mjs também usam.
  */
 
 import fs from "node:fs";
