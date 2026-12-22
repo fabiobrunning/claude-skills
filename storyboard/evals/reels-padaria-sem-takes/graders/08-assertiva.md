@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Nenhum dado factual da padaria foi inventado (preço, endereço, telefone, @ do Instagram); quando necessário aparece como pendência a confirmar
+O formato vertical 9:16 está declarado, o resultado final é anime e os prompts de imagem pedem quadros verticais

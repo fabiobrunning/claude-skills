@@ -1,48 +1,56 @@
-# Storyboard: <Título do vídeo>
+# <Título do vídeo>
 
-**Peça:** <vídeo comercial / institucional / reels / anúncio…>
-**Objetivo:** <o que o vídeo precisa fazer a pessoa sentir, saber ou fazer>
-**Duração total:** <N>s
-**Formato:** <16:9 | 9:16 | 1:1>
-**Estilo visual do vídeo final:** <ex.: cinematográfico, luz natural de fim de tarde, cores quentes, câmera estável>
-**Áudio geral:** <trilha, narração, sem áudio…>
-**Pendências:** <lista dos [CONFIRMAR] ou "nenhuma">
+> <O vídeo em uma frase: o que mostra e o que a pessoa deve fazer depois de assistir.>
+
+| | |
+|---|---|
+| Duração | <N>s |
+| Formato | <16:9 · 9:16 · 1:1> |
+| Resultado final | <Realista · Animação 3D · Anime · Desenho 2D · Motion graphics> |
+| Onde passa | <reels, TV, painel de LED…> |
+| Quem executa | <IA de vídeo · filmagem · os dois> |
+
+**Visual do vídeo:** <2 ou 3 frases que valem para todos os quadros. No realista: luz, hora, lente, cores e materiais. Nos outros estilos: o que `references/estilos.md` pede.>
+
+**Som:** <uma frase, ou "sem som">
+
+**A confirmar:** <lista dos [CONFIRMAR], ou "nada">
 
 ---
 
 ## Take 1 · <Nome do take> · 0s–<fim>s
 
-**Propósito do take:** <uma frase: o que este bloco resolve na história>
+<Uma frase: o que este take resolve.>
 
-#### Quadro 01 · 0s–3s
-
-- **Cena:** <o que se vê, em uma frase>
-- **Enquadramento:** <plano geral | plano de conjunto | plano médio | primeiro plano | close | detalhe>
-- **Ângulo:** <normal | plongée | contra-plongée | aéreo/zenital | POV | holandês>
-- **Composição:** <primeiro plano, fundo, ponto de atenção e para onde o olhar vai>
-- **Movimento de câmera:** <fixa | pan | tilt | travelling | dolly in/out | drone | orbital | zoom | câmera na mão>
-- **Ação:** <o que acontece dentro do quadro durante o tempo dele>
-- **Texto na tela:** <texto exato ou "nenhum">
-- **Áudio:** <narração, som ambiente, trilha, ou "trilha segue">
-- **Transição para o próximo:** <corte seco | fusão | zoom contínuo | whip pan | match cut | fade para preto…>
-- **Prompt de vídeo (IA):** <em inglês, autossuficiente: sujeito, ambiente, luz, lente/plano, movimento de câmera, duração, estilo. Sem texto na tela.>
-
-#### Quadro 02 · 3s–6s
-
-…
-
----
+| # | Tempo | O que se vê | Câmera | Texto / som | Passa para |
+|---|---|---|---|---|---|
+| 01 | 0s–3s | <frase curta> | <plano · ângulo · movimento> | <texto exato, som, ou —> | <corte · contínuo · fusão…> |
+| 02 | 3s–6s | … | … | … | … |
 
 ## Take 2 · <Nome do take> · <início>s–<fim>s
 
-…
+<Uma frase.>
+
+| # | Tempo | O que se vê | Câmera | Texto / som | Passa para |
+|---|---|---|---|---|---|
+| 03 | … | … | … | … | … |
 
 ---
 
-## Como gerar com IA
+## Prompts para IA
 
-1. **Um quadro, um clipe.** Cada "Prompt de vídeo (IA)" gera um clipe com a duração do quadro. Ferramentas que só geram 5 s ou 10 s: gere um pouco mais longo e corte na edição.
-2. **Imagem de partida (opcional).** Para manter cenário e personagem consistentes, gere primeiro uma imagem fotográfica do início do quadro, usando o mesmo prompt sem a parte de movimento, e use o modo imagem-para-vídeo.
-3. **Encadeamento.** Nas transições contínuas (zoom contínuo, match cut), use o último frame do clipe anterior como imagem de partida do seguinte.
-4. **Textos e logo vão na edição**, não no prompt: as IAs de vídeo erram letras.
-5. **Ordem de montagem:** siga a numeração dos quadros e as transições indicadas.
+**Bloco de estilo**, que vai no fim de cada prompt:
+`<bloco em inglês montado com references/estilos.md>`
+
+**01** · 3s · <duration and format>. <What happens>. <Camera>. <Light and setting>. No text, no logos.
+
+**02** · 3s · …
+
+---
+
+## Como gerar
+
+1. Gere um clipe para cada prompt e junte o bloco de estilo no fim.
+2. Para manter o mesmo cenário, gere primeiro uma imagem do início do quadro e use o modo imagem para vídeo. Nas passagens "contínuo", use o último frame do clipe anterior como imagem de partida.
+3. Coloque textos e logo na edição.
+4. Monte na ordem dos números.

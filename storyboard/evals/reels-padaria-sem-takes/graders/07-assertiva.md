@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-O formato vertical 9:16 está declarado e os prompts de imagem pedem quadros verticais
+Existe um prompt de imagem curto para cada take, com uma linha de desenho e legenda de 2 a 4 palavras por quadro

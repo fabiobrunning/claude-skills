@@ -1,57 +1,42 @@
 # Prompt da imagem de um take
 
-Uma imagem por take. A folha imita um storyboard desenhado à mão: traço de lápis e nanquim, preto e branco, quadros lado a lado, cada um com etiquetas e legenda embaixo. A referência é o estilo das folhas de storyboard de agência.
+A imagem é um **rascunho**. Ela só mostra a ordem dos quadros e, em cada um, o que aparece e para onde a câmera ou o objeto se move. Por isso o prompt é curto. O realismo do vídeo fica nos prompts de vídeo, não aqui.
 
-## Por que o prompt é escrito assim
+Regras do prompt:
 
-- **Em inglês, com os textos da imagem entre aspas e em português.** O modelo segue melhor as instruções de layout em inglês e copia literalmente o que está entre aspas.
-- **Legendas curtas.** Cada palavra a mais na imagem é uma chance de erro de grafia. A legenda da imagem é um resumo; o detalhe está no .md.
-- **Layout descrito antes do conteúdo.** Sem isso, o modelo muda o número de quadros ou a ordem.
-- **Nada de dado não confirmado.** Um `[CONFIRMAR]` nunca entra na imagem.
+- **Escreva em inglês**, com os textos da imagem entre aspas e em português. O modelo segue melhor o layout em inglês e copia literalmente o que está entre aspas.
+- **Um desenho por quadro, em uma linha**: o que aparece e uma seta de movimento, quando houver.
+- **Legenda de duas linhas, com 2 a 4 palavras em cada.** Por exemplo: "Cena: Parede em L" e "Mov.: Para a frente". Cada palavra a mais é uma chance de erro de grafia.
+- **Nada de dado não confirmado.**
 
 ## Modelo
 
-Substitua o que está entre `< >`. Repita o bloco PANEL uma vez por quadro, em ordem.
-
 ```
-A hand-drawn storyboard sheet, landscape, pencil and ink sketch style, black and white with light grey shading, clean white paper background, like a professional advertising agency storyboard. Architectural and cinematic drawings, confident lines, no color.
+Simple hand-drawn storyboard sheet, landscape, pencil sketch, black and white with light grey shading, white paper. Quick, clear rough sketches, not finished illustrations.
 
-LAYOUT (follow exactly):
-- At the top, a dark grey rounded header bar spanning the full width with white bold text: "<N>. <NOME DO TAKE EM MAIÚSCULAS> (<início>s - <fim>s)"
-- Below it, exactly <Q> panels in a single row, left to right, equal size, each with a thin black rounded border.
-- Each panel has, in its top-left corner, a small black tag with white text "<NN>" and right next to it a small white tag with a black border with the text "<início>s - <fim>s".
-- Under each panel, a caption in small black sans-serif text, left aligned, with the label in bold.
-- Do not add any other text, logos, watermarks or panels.
+Top: a black rounded header bar with white bold text "<N>. <NOME DO TAKE> (<início>s - <fim>s)".
+Below: exactly <Q> <vertical 9:16 | horizontal 16:9> panels in one row, left to right. Above each panel, a black tag with the number and a white tag with the time. Under each panel, a two-line caption, label in bold.
 
-PANEL <NN> (tag "<NN>", time "<início>s - <fim>s"):
-Drawing: <o que o desenho mostra, com enquadramento, ângulo e composição em inglês; ex.: "high aerial view of a coastal region map, a location pin in the center, the camera zooming in">
-Overlay in the drawing: <seta de movimento, "180°" com seta curva, balão com texto curto entre aspas, ou "none">
-Caption: "Cena: <resumo curto em português>" / "Mov.: <movimento em português>" <se houver transição relevante: / "Transição: <transição>">
+01 · "0s - 3s" · <desenho em uma linha, com seta se houver movimento> · "Cena: <2–4 palavras>" / "Mov.: <2–4 palavras>"
+02 · "3s - 6s" · … · "Cena: …" / "Mov.: …"
 
-PANEL <NN+1> ...
-
-All Portuguese text must be spelled exactly as written between quotes, with correct accents.
+No other text. Spell the Portuguese text exactly as written, with accents.
 ```
 
-## Takes longos (mais de 6 quadros)
+Para o último quadro do take, ou quando a passagem importar, troque a segunda linha da legenda por `"Transição: <corte seco | fusão | …>"`.
 
-Troque a linha do layout por:
+## Takes com mais de 6 quadros
 
-```
-- Below it, <Q> panels in two rows: <a> panels in the first row and <b> in the second, left to right, top to bottom, equal size.
-```
+Troque a linha dos quadros por `exactly <Q> panels in two rows (<a> on top, <b> below)`. Com mais de 10 quadros, divida o take em duas imagens, `take-03a` e `take-03b`.
 
-Com mais de 10 quadros, divida o take em duas imagens (`take-03a`, `take-03b`), com a mesma faixa no topo e "(cont.)" na segunda.
+## Logo
 
-## Formato da imagem
-
-- Até 6 quadros: `--size 1536x1024`, o padrão.
-- Duas linhas de quadros: também `1536x1024`. A folha é sempre horizontal, mesmo para vídeo 9:16. Nesse caso, desenhe quadros verticais e escreva no layout "each panel is a vertical 9:16 frame".
+Se o vídeo tem um logo fixo e a pessoa enviou o arquivo, passe esse arquivo com `--ref` e acrescente ao prompt: `In every panel, a black band at the top with the attached logo, small and centered.`
 
 ## Do take 2 em diante
 
-Passe a imagem do take 1 com `--ref` e comece o prompt com:
+Passe `--ref takes/take-01.png` e comece o prompt com: `Use the attached sheet only as a style reference (same pencil style, header bar, tags and captions). New content below.`
 
-```
-Use the attached storyboard sheet only as a style reference: same drawing style, line weight, header bar, tags and caption typography. Draw new content as described below.
-```
+## Tamanho
+
+Use sempre `1536x1024`, a folha horizontal. Em vídeo 9:16, os quadros são verticais dentro dessa folha.

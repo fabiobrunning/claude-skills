@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Todo quadro informa enquadramento, ângulo de câmera, composição, movimento de câmera e transição para o próximo
+O .md é simples de ler: cada take é uma tabela curta (o que se vê, câmera, texto/som, passagem), com células de poucas palavras e sem parágrafos longos por quadro

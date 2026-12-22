@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Os takes seguem os intervalos 0–25s e 25–45s pedidos
+Existe um prompt de imagem curto para cada take, com uma linha de desenho e legenda de 2 a 4 palavras por quadro

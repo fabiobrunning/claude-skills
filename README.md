@@ -4,7 +4,7 @@ Skills para agentes de IA, no formato aberto de Agent Skills: uma pasta com `SKI
 
 | Skill | O que faz |
 |---|---|
-| [`storyboard`](storyboard/) | Transforma uma ideia de vídeo em storyboard dividido em takes. Gera uma imagem por take, em traço de lápis, pelo GPT, e um `storyboard.md` com enquadramento, ângulo, composição, movimento, transições e um prompt de vídeo para IA em cada quadro. |
+| [`storyboard`](storyboard/) | Transforma uma ideia de vídeo em storyboard dividido em takes. Pergunta o estilo do resultado final (realista, animação 3D, anime, desenho 2D ou motion graphics). Gera uma folha de rascunho por take, em traço de lápis, pelo GPT, e um `storyboard.md` curto, com uma tabela por take e um prompt de vídeo por quadro no estilo escolhido. |
 
 ## Como instalar
 

@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Todo quadro tem um prompt de vídeo para IA que se sustenta sozinho (descreve sujeito, ambiente, luz e movimento de câmera)
+Todo quadro tem um prompt de vídeo para IA que se sustenta sozinho e tem no máximo cerca de 100 palavras
