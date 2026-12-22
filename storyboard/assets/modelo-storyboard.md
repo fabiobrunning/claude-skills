@@ -12,6 +12,11 @@
 
 **Visual do vídeo:** <2 ou 3 frases que valem para todos os takes. No realista: luz, hora, lente, cores e materiais. Nos outros estilos: o que `references/estilos.md` pede.>
 
+**Realidade:**
+- <medidas reais das peças e do ambiente, quantidades e a conta feita (quantas peças, onde ficam as emendas)>
+- <ordem real de montagem ou de uso: o que vem antes de quê>
+- <ou "não se aplica", se o vídeo não mostra nada que precise disso>
+
 **Som:** <uma frase, ou "sem som">
 
 **A confirmar:** <lista dos [CONFIRMAR], ou "nada">
@@ -31,6 +36,7 @@
 
 ```
 <Style, in English, 1–3 sentences: look, light, lens, materials or line work. Repeat it in every take, because each take is generated on its own.>
+Real-world facts: <the Realidade block in English: sizes, counts, assembly order>
 [0s–3s] <what happens, camera, how it moves into the next beat>
 [3s–6s] <…>  (as batidas contam a partir de 0 em cada take: o take 2 também começa em [0s–…])
 No text, no logos.

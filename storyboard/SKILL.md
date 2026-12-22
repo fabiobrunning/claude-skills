@@ -1,6 +1,6 @@
 ---
 name: storyboard
-description: Transforma uma ideia de vídeo que está na cabeça de alguém em um storyboard que qualquer pessoa entende, para gerar o vídeo por IA ou para filmar. O vídeo é dividido em takes, que são trechos definidos por quem traz a ideia (por exemplo, 3 takes de 10 s). Cada take é independente e pode ser enviado sozinho. Para cada take saem uma folha desenhada a lápis no ChatGPT, a partir de um prompt pronto para colar, com quadros P01, P02… (cabeçalho com número, tempo e tipo de plano, desenho detalhado e uma frase curta escrita à mão dizendo o que acontece), e um arquivo .md com a tabela dos quadros e um prompt de vídeo com batidas cronometradas, no estilo do resultado final (realista, animação 3D, anime, desenho 2D ou motion graphics), pronto para Kling, Veo, Sora ou Runway. Use sempre que alguém pedir storyboard, roteiro visual, decupagem, shot list, plano de filmagem, "como seria cada cena", "desenha os takes", "monta as cenas do vídeo", roteiro de comercial, institucional, imobiliário, reels, anúncio ou painel de LED, ou quiser preparar prompts para gerar vídeo por IA a partir de uma ideia, mesmo que não use a palavra storyboard.
+description: Transforma uma ideia de vídeo que está na cabeça de alguém em um storyboard que qualquer pessoa entende, para gerar o vídeo por IA ou para filmar. O vídeo é dividido em takes, que são trechos definidos por quem traz a ideia (por exemplo, 3 takes de 10 s). Cada take é independente e pode ser enviado sozinho. Para cada take saem uma folha desenhada a lápis no ChatGPT, a partir de um prompt pronto para colar, no estilo de storyboard de agência (quadros numerados em traço limpo, com tempo e descrição embaixo de cada um) e fiel à realidade (medidas, quantidades e ordem real de montagem ou uso, perguntadas quando faltam), e um arquivo .md com a tabela dos quadros e um prompt de vídeo com batidas cronometradas, no estilo do resultado final (realista, animação 3D, anime, desenho 2D ou motion graphics), pronto para Kling, Veo, Sora ou Runway. Use sempre que alguém pedir storyboard, roteiro visual, decupagem, shot list, plano de filmagem, "como seria cada cena", "desenha os takes", "monta as cenas do vídeo", roteiro de comercial, institucional, imobiliário, reels, anúncio ou painel de LED, ou quiser preparar prompts para gerar vídeo por IA a partir de uma ideia, mesmo que não use a palavra storyboard.
 ---
 
 # Storyboard
@@ -11,10 +11,7 @@ O storyboard tira a ideia da cabeça de quem a teve e a coloca numa forma que ou
 
 Para cada take saem duas entregas, que se completam:
 
-1. **A folha do take** (`takes/take-NN.png`). É um storyboard desenhado a lápis e nanquim, gerado no ChatGPT com o prompt que a skill prepara, com detalhe e proporção reais. Cada quadro é um cartão:
-   - **Cabeçalho:** `P01 · 0s–1,5s` e o tipo de plano (`PLANO GERAL`, `CLOSE`…).
-   - **Desenho:** a composição do quadro.
-   - **Legenda:** uma frase curta, escrita à mão, dizendo o que acontece na cena e, quando importa, como ela passa para a próxima.
+1. **A folha do take** (`takes/take-NN.png`). É um storyboard de agência, gerado no ChatGPT com o prompt que a skill prepara: quadros em traço limpo de lápis, em grade, com o número e o tempo (`01. [0s–1,5s]`) e 1 ou 2 frases embaixo de cada um, dizendo o plano, o que acontece e como passa para o próximo.
 
    É o que a IA de vídeo usa como referência de composição, e o que a equipe olha para entender a cena.
 2. **O texto do take** (`takes/take-NN.md`). Ele complementa a imagem com tudo que ela não mostra:
@@ -25,12 +22,14 @@ Os takes ficam juntos no `storyboard.md`, que é a fonte da verdade. Um script s
 
 **O desenho mostra a cena; o realismo está no prompt.** A folha é desenho a lápis, mas o vídeo que sai dela precisa parecer real, ou ter o estilo escolhido. Isso é responsabilidade do prompt.
 
+**A realidade manda.** Desenho e prompt mostram as coisas como elas são de verdade: medidas, quantidades, a ordem real de montagem ou de uso, peças apoiadas e presas. Se a folha mostrar uma obra impossível, o vídeo sai impossível e ninguém consegue executá-lo depois. Esses fatos ficam no bloco **Realidade** do `storyboard.md`.
+
 `<skill>` nos comandos abaixo é a pasta onde este SKILL.md está (por exemplo `~/.claude/skills/storyboard`). Os scripts só precisam do Node 18 ou mais novo.
 
 ## Vocabulário
 
 - **Take**: um trecho do vídeo com um propósito, como "A sala se monta" ou "Como chegar". Tem um intervalo de tempo e de 1 a 9 quadros. **Quem traz a ideia define os takes e as durações.** Você só propõe uma divisão quando a pessoa não fizer isso.
-- **Quadro (P01, P02…)**: um plano ou uma etapa dentro do take. A numeração é contínua no vídeo inteiro. Assim o take 2 começa em P06 se o take 1 terminou em P05, e qualquer pessoa pode dizer "o P07" sem ambiguidade.
+- **Quadro (01, 02…)**: um plano ou uma etapa dentro do take. A numeração é contínua no vídeo inteiro. Assim o take 2 começa no 06 se o take 1 terminou no 05, e qualquer pessoa pode dizer "o quadro 07" sem ambiguidade.
 - **Batida**: a linha do prompt de vídeo que descreve um quadro, com o tempo **contado dentro do clipe**. Todo take começa em `[0s–…]`, porque é gerado como um clipe separado.
 
 ## Passo 1. Entender a ideia
@@ -44,16 +43,19 @@ Pergunte o que falta **em uma única mensagem** e espere a resposta. Pergunte s�
 5. Os takes: quantos, em que ordem, quanto dura cada um e o que acontece em cada.
 6. O que **precisa** aparecer, com os dados reais: nomes, endereços, medidas, preços, textos de tela, logo.
 7. Tem pessoas em cena? Como elas são? Tem som ou locução?
+8. **A realidade do que aparece.** Se o vídeo mostra um produto sendo montado, usado ou instalado, pergunte o que for preciso para desenhar certo: medidas das peças e do ambiente, quantidades, como monta, em que ordem, o que vem antes. Exemplo de drywall: tamanho da placa, pé-direito, largura das paredes, se a placa vai deitada ou em pé, espaçamento dos montantes, tipo de forro. Faça a conta (quantas placas por parede, onde fica a emenda) e mostre para a pessoa confirmar.
 
-Se a pessoa não responder à pergunta 3, assuma **realista** e diga isso no .md.
+Se a pessoa não responder à pergunta 3, assuma **realista** e diga isso no .md. A pergunta 8 não tem padrão: sem a realidade confirmada, não se prepara o prompt da folha.
 
-**Nunca invente dados.** Medidas, preços, endereços, telefones e nomes vêm de quem pediu. Quando faltar um dado, escreva `[CONFIRMAR: o que falta]`. Um dado não confirmado nunca entra na imagem nem no prompt.
+**Nunca invente dados.** Medidas, jeito de montar, preços, endereços, telefones e nomes vêm de quem pediu. Quando faltar um dado, escreva `[CONFIRMAR: o que falta]`. Um dado não confirmado nunca entra na imagem nem no prompt.
 
 Se a pessoa disser "pode criar você", a parte criativa fica com você: quadros, câmera e passagens. Os fatos continuam sendo dela.
 
 ## Passo 2. Escrever o storyboard.md
 
 Use o modelo em `assets/modelo-storyboard.md`. O arquivo `assets/exemplo-storyboard.md` mostra um storyboard pronto, com o tamanho e o tom certos. Leia-o antes de escrever o primeiro. Siga o formato à risca, porque os scripts leem esse arquivo.
+
+Escreva o bloco **Realidade** com os fatos confirmados no Passo 1: medidas, quantidades e ordem. Se o vídeo não mostra nada que precise disso (por exemplo, uma pessoa falando para a câmera), escreva `**Realidade:** não se aplica`.
 
 Leia `references/estilos.md` e use a ficha do estilo escolhido para escrever o "Visual do vídeo" e o estilo que abre cada prompt. Para escolher câmera e passagens com intenção, consulte `references/linguagem-de-camera.md`.
 
@@ -72,6 +74,7 @@ Leia `references/estilos.md` e use a ficha do estilo escolhido para escrever o "
 - Está em inglês, porque os modelos de vídeo respondem melhor. O resto fica em português.
 - **Primeiro, o estilo**, em 1 a 3 frases: aparência, luz (de onde vem, qualidade, hora), lente e materiais, ou traço e cores nos estilos desenhados. O estilo se repete em todo take, porque cada um é gerado sozinho.
 - **Depois, uma batida por quadro**, com o tempo do clipe: `[0s–1.5s] …`, `[1.5s–3.5s] …`. Cada batida diz o que acontece, a câmera e como emenda com a seguinte, em até 45 palavras.
+- **Uma linha `Real-world facts:`** com o bloco Realidade em inglês, logo depois do estilo. O validador recusa o prompt sem ela quando o storyboard tem Realidade.
 - **Por último, as restrições**, como `No text, no logos.` Texto e logo entram na edição.
 - Descreva as pessoas sempre do mesmo jeito em todos os takes: idade, cabelo, roupa. Sem isso, a IA cria uma pessoa diferente em cada clipe.
 
@@ -95,6 +98,7 @@ O validador confere:
 
 - a numeração e os tempos;
 - as células vazias;
+- que existe o bloco Realidade e que cada prompt o carrega;
 - que o prompt de cada take abre com o estilo;
 - que há uma batida por quadro, com o tempo do clipe;
 - que não há dado não confirmado no prompt.
@@ -120,9 +124,10 @@ O script só libera o prompt quando:
 1. o `storyboard.md` passa no validador;
 2. não há dado não confirmado (`[CONFIRMAR…]`, `[TELEFONE]`…);
 3. os quadros, os tempos e o título batem com o take no .md, sem faltar nenhum quadro;
-4. a orientação da folha bate com a grade.
+4. a orientação da folha bate com a grade;
+5. o prompt carrega a linha `Real-world facts:`, quando o storyboard tem Realidade.
 
-Ele avisa quando uma legenda passa de 12 palavras. Quando recusar, corrija o que foi apontado. Não entregue um prompt que o script recusou.
+Ele avisa quando uma legenda passa de 35 palavras. Quando recusar, corrija o que foi apontado. Não entregue um prompt que o script recusou.
 
 Com `--copiar`, o prompt vai para a área de transferência. O script também imprime o passo a passo para o ChatGPT:
 
@@ -139,13 +144,14 @@ Se você estiver rodando dentro de uma ferramenta que gera imagem, como o própr
 
 Quando a pessoa trouxer a folha, salva em `takes/` ou colada na conversa, olhe a imagem e confira com ela:
 
-- os cartões, os números, os tempos e os tipos de plano;
+- os quadros, os números e os tempos;
+- **a realidade:** medidas, quantidades, ordem de montagem, nada flutuando, peça do tamanho errado ou etapa pulada;
 - a ortografia das legendas, que é o erro mais comum;
 - se algum dado inventado apareceu;
 - se cada desenho corresponde ao "O que se vê";
 - se as pessoas são as mesmas da folha do take 1.
 
-Se algo estiver errado, escreva a correção pronta para ela colar na mesma conversa do ChatGPT. Por exemplo: "Corrija só a legenda do P03 para: A parede da direita forma o L". Isso costuma resolver mais rápido que gerar tudo de novo.
+Se algo estiver errado, escreva a correção pronta para ela colar na mesma conversa do ChatGPT. Por exemplo: "Corrija só o quadro 03: a placa de baixo fica deitada, com 1,20 m de altura". Isso costuma resolver mais rápido que gerar tudo de novo.
 
 ## Passo 6. Entregar
 

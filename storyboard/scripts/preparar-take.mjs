@@ -10,7 +10,8 @@
  *   2. O prompt não pode ter dado não confirmado ([CONFIRMAR…], [TELEFONE]…).
  *   3. Os quadros (números e tempos) e o título precisam bater com o take no .md.
  *   4. A orientação da folha precisa bater com a grade (retrato ou paisagem).
- * Avisos: legenda com mais de 12 palavras.
+ *   5. Se o storyboard tem Realidade (medidas, montagem), o prompt precisa da linha "Real-world facts:".
+ * Avisos: legenda com mais de 35 palavras.
  *
  * --copiar põe o prompt na área de transferência (pbcopy no Mac, clip no Windows,
  * xclip ou wl-copy no Linux), pronto para colar.
@@ -52,7 +53,7 @@ const id = numeroDoTake(a.prompt);
 if (!id) fail('não consegui saber o take pelo nome do arquivo. Use "take-01.txt" (ou take-03a.txt, take-03b.txt).');
 const take = sb.takes.find((t) => t.n === id.n);
 if (!take) fail(`o Take ${id.n} não existe no storyboard.md`);
-const chk = checarPromptImagem(prompt, take, id.parte);
+const chk = checarPromptImagem(prompt, take, id.parte, { realidadeAplica: sb.realidadeAplica });
 for (const w of chk.avisos) console.log(`AVISO: ${w}`);
 if (chk.erros.length) fail(`o prompt da folha do Take ${id.n} não bate com o storyboard.md:\n  - ${chk.erros.join("\n  - ")}`);
 
@@ -78,7 +79,7 @@ if (a.copiar) {
 const nome = `take-${pad(id.n)}${id.parte}`;
 console.log(`
 PRONTO: ${a.prompt}${copiado ? " (copiado para a área de transferência)" : ""}
-Take ${id.n} · ${nq} cartões (${chk.quadros.map((q) => `P${pad(q.n)}`).join(", ")}) · folha em ${retrato ? "retrato" : "paisagem"}
+Take ${id.n} · ${nq} quadros (${chk.quadros.map((q) => pad(q.n)).join(", ")}) · folha em ${retrato ? "retrato" : "paisagem"}
 
 No ChatGPT:
   1. Abra uma conversa nova.${id.n > 1 ? `\n  2. Anexe a folha do take 1 (takes/take-01.png), para manter o traço, as pessoas e o cenário.` : ""}
@@ -86,10 +87,10 @@ No ChatGPT:
   ${id.n > 1 ? "4" : "3"}. Baixe a imagem e salve como takes/${nome}.png.
 
 Depois confira:
-  [ ] ${nq} cartões, cada um com número, tempo e tipo de plano
-  [ ] os tempos iguais aos da tabela do Take ${id.n}
+  [ ] ${nq} quadros, cada um com número, tempo e descrição embaixo
+  [ ] os tempos iguais aos da tabela do Take ${id.n}${sb.realidadeAplica ? "\n  [ ] a realidade respeitada: medidas, quantidades, ordem de montagem, nada flutuando ou faltando" : ""}
   [ ] as legendas sem erro de português e com acentos
   [ ] nenhum dado inventado: telefone, preço, nome, endereço
   [ ] cada desenho corresponde ao "O que se vê" da tabela
   [ ] as pessoas e o cenário são os mesmos da folha do take 1
-Se algo falhar, peça a correção na mesma conversa ("corrija a legenda do P03 para: …") ou ajuste o prompt e gere de novo.`);
+Se algo falhar, peça a correção na mesma conversa ("corrija só o quadro 03: …") ou ajuste o prompt e gere de novo.`);

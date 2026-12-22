@@ -32,6 +32,7 @@ export function lerStoryboard(file) {
   let duracao = null;
   let resultado = null;
   let formato = null;
+  let realidade = null;
   const takes = [];
   let take = null;
   let estado = "fora"; // fora | esperaBloco | bloco
@@ -43,6 +44,7 @@ export function lerStoryboard(file) {
     if ((m = l.match(/^\|\s*Duração\s*\|\s*([\d.,]+)\s*s/i))) duracao = num(m[1]);
     else if ((m = l.match(/^\|\s*Resultado final\s*\|\s*(.+?)\s*\|/i))) resultado = m[1];
     else if ((m = l.match(/^\|\s*Formato\s*\|\s*(.+?)\s*\|/i))) formato = m[1];
+    if (!takes.length && (m = l.match(/^\*\*Realidade:\*\*\s*(.*)$/i))) realidade = m[1].trim() || "lista";
 
     if ((m = l.match(reTake))) {
       if (!take) cabecalhoFim = i;
@@ -92,6 +94,8 @@ export function lerStoryboard(file) {
   if (duracao === null) erros.push('falta a linha "| Duração | Ns |" no cabeçalho');
   if (!resultado || /^</.test(resultado)) erros.push('falta a linha "| Resultado final | … |" (realista, animação 3D, anime, desenho 2D ou motion graphics)');
   if (takes.length === 0) erros.push("nenhum take encontrado");
+  if (realidade === null) erros.push('falta "**Realidade:**" no cabeçalho: medidas, quantidades e ordem de montagem do que aparece, ou "não se aplica"');
+  const realidadeAplica = realidade !== null && !/^não se aplica/i.test(realidade);
 
   let esperado = 1;
   let tempo = 0;
@@ -140,24 +144,29 @@ export function lerStoryboard(file) {
     const tudo = [estilo, ...p.batidas.map((b) => b.texto), ...p.fecho].join(" ");
     const ph = tudo.match(rePlaceholder);
     if (ph) erros.push(`${T}: o prompt contém um dado não confirmado (${ph[0]}); dado não confirmado não entra no prompt`);
-    if (words(tudo) > 260) avisos.push(`${T}: o prompt tem ${words(tudo)} palavras; acima de 260 a IA perde o foco`);
+    if (realidadeAplica && !/real-world facts:/i.test(tudo)) erros.push(`${T}: o prompt precisa de uma linha "Real-world facts: …" com as medidas e a ordem de montagem do bloco Realidade`);
+    if (words(tudo) > 300) avisos.push(`${T}: o prompt tem ${words(tudo)} palavras; acima de 300 a IA perde o foco`);
   });
   if (duracao !== null && takes.length && Math.abs(tempo - duracao) > 0.01) erros.push(`o último take termina em ${fmt(tempo)}s, mas a duração total é ${fmt(duracao)}s`);
 
   const pendencias = linhas.filter((l) => l.includes("[CONFIRMAR")).length;
-  return { erros, avisos, duracao, resultado, formato, takes, pendencias, linhas, cabecalhoFim };
+  return { erros, avisos, duracao, resultado, formato, realidade, realidadeAplica, takes, pendencias, linhas, cabecalhoFim };
 }
 
 /**
  * Confere o prompt de imagem de um take contra a tabela do .md.
  * parte = "a" | "b" | "" (take dividido em duas imagens).
  */
-export function checarPromptImagem(texto, take, parte = "") {
+export function checarPromptImagem(texto, take, parte = "", opcoes = {}) {
   const erros = [];
   const avisos = [];
 
   const ph = texto.match(rePlaceholder);
   if (ph) erros.push(`o prompt de imagem contém um dado não confirmado: ${ph[0]}. Dado não confirmado não entra na imagem; deixe a área vazia`);
+
+  if (opcoes.realidadeAplica && !/real-world facts:/i.test(texto)) {
+    erros.push('falta a linha "Real-world facts: …" com as medidas e a ordem de montagem do bloco Realidade; sem ela o desenho inventa a obra');
+  }
 
   const quadros = [];
   const reQ = /^\s*P?(\d{1,2})\s*·\s*"([\d.,]+)s?\s*[-–—]\s*([\d.,]+)s"\s*·\s*(.*)$/gim;
@@ -165,22 +174,22 @@ export function checarPromptImagem(texto, take, parte = "") {
   while ((m = reQ.exec(texto))) quadros.push({ n: +m[1], ini: num(m[2]), fim: num(m[3]), resto: m[4] });
 
   if (quadros.length === 0) {
-    erros.push('nenhum quadro no formato do modelo: P01 · "0s - 3s" · "PLANO MÉDIO" · desenho · caption: "…"');
+    erros.push('nenhum quadro no formato do modelo: 01 · "0s - 3s" · desenho · caption: "…"');
     return { erros, avisos, quadros };
   }
 
   const porN = new Map(take.quadros.map((q) => [q.n, q]));
   for (const q of quadros) {
     const e = porN.get(q.n);
-    if (!e) { erros.push(`quadro P${pad(q.n)} do prompt não existe no Take ${take.n} do .md`); continue; }
+    if (!e) { erros.push(`quadro ${pad(q.n)} do prompt não existe no Take ${take.n} do .md`); continue; }
     if (Math.abs(e.ini - q.ini) > 0.01 || Math.abs(e.fim - q.fim) > 0.01) {
-      erros.push(`quadro P${pad(q.n)}: o prompt diz ${fmt(q.ini)}s - ${fmt(q.fim)}s e o .md diz ${fmt(e.ini)}s - ${fmt(e.fim)}s`);
+      erros.push(`quadro ${pad(q.n)}: o prompt diz ${fmt(q.ini)}s - ${fmt(q.fim)}s e o .md diz ${fmt(e.ini)}s - ${fmt(e.fim)}s`);
     }
   }
   const nums = quadros.map((q) => q.n);
   if (new Set(nums).size !== nums.length) erros.push("o prompt repete número de quadro");
   if (!parte) {
-    const faltam = take.quadros.filter((e) => !nums.includes(e.n)).map((e) => `P${pad(e.n)}`);
+    const faltam = take.quadros.filter((e) => !nums.includes(e.n)).map((e) => pad(e.n));
     if (faltam.length) erros.push(`faltam no prompt os quadros ${faltam.join(", ")} do Take ${take.n}`);
   }
 
@@ -200,7 +209,7 @@ export function checarPromptImagem(texto, take, parte = "") {
   while ((c = reLegenda.exec(texto))) {
     legendas++;
     const w = words(c[1]);
-    if (w > 12) avisos.push(`a legenda "${c[1]}" tem ${w} palavras; até 12 evita erro de grafia na imagem`);
+    if (w > 35) avisos.push(`a legenda do quadro tem ${w} palavras; até 35 (1 ou 2 frases) cabe sem erro de grafia`);
   }
   if (legendas && legendas !== quadros.length) avisos.push(`${quadros.length} quadros e ${legendas} legendas; cada quadro precisa de uma`);
   return { erros, avisos, quadros };
