@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: institucional-dados-faltando
+expected_outcome: |
+  Storyboard em 2 takes (0-25 e 25-45), 45s no total; como o nome da clínica, o telefone e o endereço não foram dados, marca [CONFIRMAR] em vez de inventar, e não coloca esses dados nas imagens; quadros completos e prompts de vídeo.
