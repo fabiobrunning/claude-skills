@@ -4,7 +4,7 @@ Skills para agentes de IA, no formato aberto de Agent Skills: uma pasta com `SKI
 
 | Skill | O que faz |
 |---|---|
-| [`storyboard`](storyboard/) | Transforma uma ideia de vídeo em storyboard dividido em takes. Pergunta o estilo do resultado final (realista, animação 3D, anime, desenho 2D ou motion graphics). Gera uma folha de rascunho por take, em traço de lápis, pelo GPT, e um `storyboard.md` curto, com uma tabela por take e um prompt de vídeo por quadro no estilo escolhido. |
+| [`storyboard`](storyboard/) | Transforma uma ideia de vídeo em storyboard dividido em takes independentes. Cada take tem uma folha desenhada a lápis pelo GPT, com cartões P01, P02… (número, tempo, tipo de plano, desenho e uma frase escrita à mão), e um `.md` próprio com a tabela dos quadros e um prompt de vídeo com batidas cronometradas, no estilo escolhido (realista, 3D, anime, 2D ou motion graphics). |
 
 ## Como instalar
 
@@ -25,4 +25,5 @@ Para valer só em um projeto, copie para `.claude/skills/` dentro dele.
 
 - Node 18 ou mais novo, para os scripts.
 - `OPENAI_API_KEY` no ambiente ou em um `.env`, para gerar as imagens. Sem a chave, a skill entrega o `storyboard.md` e os prompts, e as imagens podem ser geradas depois.
+- `separar-takes.mjs` grava um `takes/take-NN.md` por take, para enviar cada trecho sozinho.
 - O `gerar-take.mjs` tem 7 travas: exige aprovação, um storyboard válido, nenhum dado não confirmado e quadros iguais aos do `.md`; avisa sobre legenda longa; guarda a versão anterior da imagem; e limita a 3 gerações por take. Para testar as travas sem chamar a API: `node storyboard/scripts/teste-travas.mjs`.

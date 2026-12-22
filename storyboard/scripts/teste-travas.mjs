@@ -21,16 +21,14 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), "storyboard-teste-"));
 fs.mkdirSync(path.join(dir, "prompts"));
 fs.copyFileSync(exemplo, path.join(dir, "storyboard.md"));
 
-const BOM = `Simple hand-drawn storyboard sheet, landscape, pencil sketch, black and white.
+const BOM = `Professional storyboard sheet, detailed pencil and ink drawing, black and white with fine hatching. Small title at the top: "TAKE 1 · 0s - 10s".
+Exactly 5 cards in a grid of 3 columns and 2 rows.
 
-Top: a black rounded header bar with white bold text "1. A SALA SE MONTA (0s - 10s)".
-Below: exactly 5 vertical 9:16 panels in one row, left to right.
-
-01 · "0s - 1,5s" · empty room, one board on the left, arrow right · "Cena: Primeira placa" / "Mov.: Fixa"
-02 · "1,5s - 3,5s" · back wall closed, arrow right · "Cena: Parede do fundo" / "Mov.: Para a direita"
-03 · "3,5s - 5s" · L corner forming, arrow forward · "Cena: Parede em L" / "Mov.: Para a frente"
-04 · "5s - 7,5s" · ceiling boards rising, arrows up · "Cena: Forro" / "Mov.: De trás para frente"
-05 · "7,5s - 10s" · finished room, empty floor · "Cena: Sala pronta" / "Transição: Corte seco"
+P01 · "0s - 1,5s" · "PLANO GERAL" · empty room, one board on the left, small arrow right · caption: "A primeira placa encaixa no fundo"
+P02 · "1,5s - 3,5s" · "PLANO GERAL" · back wall closed, arrow right · caption: "As placas fecham a parede do fundo"
+P03 · "3,5s - 5s" · "PLANO GERAL" · L corner forming, arrow forward · caption: "A parede da direita forma o L"
+P04 · "5s - 7,5s" · "PLANO GERAL" · ceiling boards rising, arrows up · caption: "O forro fecha do fundo para a frente"
+P05 · "7,5s - 10s" · "PLANO GERAL" · finished room, empty floor · caption: "A sala pronta, e corta para o mapa"
 
 No other text.`;
 
@@ -60,22 +58,22 @@ fs.writeFileSync(sbRuim, fs.readFileSync(path.join(dir, "storyboard.md"), "utf8"
 caso("trava 1: recusa storyboard que não valida", run(["--prompt", bom, "--out", out("take-01.png"), "--storyboard", sbRuim, "--aprovado"]), false, "não passa no validador");
 
 // Trava 2: dado não confirmado no prompt
-const ph = prompt("take-01b.txt", BOM.replace('"Cena: Sala pronta"', '"Cena: [TELEFONE]"'));
+const ph = prompt("take-01b.txt", BOM.replace('"A sala pronta, e corta para o mapa"', '"Ligue [TELEFONE]"'));
 caso("trava 2: recusa [TELEFONE] no prompt", run(["--prompt", ph, "--out", out("take-01b.png"), "--aprovado"]), false, "dado não confirmado");
 const cf = prompt("take-01a.txt", BOM.replace("empty room", "[CONFIRMAR: nome da loja] room"));
 caso("trava 2: recusa [CONFIRMAR] no prompt", run(["--prompt", cf, "--out", out("take-01a.png"), "--aprovado"]), false, "dado não confirmado");
 
 // Trava 3: quadros e tempos
-const tempoErrado = prompt("take-01.txt", BOM.replace('03 · "3,5s - 5s"', '03 · "3,5s - 6s"'));
+const tempoErrado = prompt("take-01.txt", BOM.replace('P03 · "3,5s - 5s"', 'P03 · "3,5s - 6s"'));
 caso("trava 3: recusa tempo diferente do .md", run(["--prompt", tempoErrado, "--out", out("take-01.png"), "--aprovado"]), false, "o .md diz");
-const semQuadro = prompt("take-01.txt", BOM.replace(/^05 ·.*$/m, "").replace("exactly 5", "exactly 4"));
-caso("trava 3: recusa quadro faltando", run(["--prompt", semQuadro, "--out", out("take-01.png"), "--aprovado"]), false, "faltam no prompt os quadros 05");
-const faixa = prompt("take-01.txt", BOM.replace("(0s - 10s)", "(0s - 12s)"));
-caso("trava 3: recusa faixa do topo com tempo errado", run(["--prompt", faixa, "--out", out("take-01.png"), "--aprovado"]), false, "faixa do topo");
+const semQuadro = prompt("take-01.txt", BOM.replace(/^P05 ·.*$/m, "").replace("Exactly 5", "Exactly 4"));
+caso("trava 3: recusa quadro faltando", run(["--prompt", semQuadro, "--out", out("take-01.png"), "--aprovado"]), false, "faltam no prompt os quadros P05");
+const faixa = prompt("take-01.txt", BOM.replace("TAKE 1 · 0s - 10s", "TAKE 1 · 0s - 12s"));
+caso("trava 3: recusa título com tempo errado", run(["--prompt", faixa, "--out", out("take-01.png"), "--aprovado"]), false, "o título diz");
 
 // Trava 4: legenda longa (aviso, não recusa)
-const longa = prompt("take-01.txt", BOM.replace('"Cena: Forro"', '"Cena: O forro fecha do fundo para a frente"'));
-caso("trava 4: avisa legenda longa e gera", run(["--prompt", longa, "--out", out("take-01.png"), "--aprovado"]), true, "AVISO: legenda");
+const longa = prompt("take-01.txt", BOM.replace('"O forro fecha do fundo para a frente"', '"O forro fecha devagar, placa por placa, do fundo da sala até chegar perto da câmera"'));
+caso("trava 4: avisa legenda longa e gera", run(["--prompt", longa, "--out", out("take-01.png"), "--aprovado"]), true, "AVISO: a legenda");
 
 // Trava 5: não sobrescreve
 prompt("take-01.txt", BOM);

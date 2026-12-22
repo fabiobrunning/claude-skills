@@ -4,7 +4,7 @@
  *
  *   node gerar-take.mjs --prompt <pasta>/prompts/take-01.txt --out <pasta>/takes/take-01.png --aprovado
  *        [--ref <pasta>/takes/take-01.png ...] [--storyboard <pasta>/storyboard.md]
- *        [--size 1536x1024] [--quality high] [--model gpt-image-1] [--forcar] [--dry-run]
+ *        [--size auto pela grade] [--quality high] [--model gpt-image-1] [--forcar] [--dry-run]
  *
  * TRAVAS (o script se recusa a gerar quando alguma falha):
  *   1. O storyboard.md precisa passar no validador.
@@ -166,7 +166,11 @@ async function main() {
   }
 
   const model = a.model || process.env.STORYBOARD_IMAGE_MODEL || "gpt-image-1";
-  const size = a.size || "1536x1024";
+  // Tamanho da folha pela grade (references/prompt-imagem.md): até 3 cartões numa linha;
+  // de 4 a 6 em 2 linhas (folha em pé se os quadros forem verticais); de 7 a 9 em 3 linhas.
+  const vertical = /9\s*:\s*16/.test(sb.formato || "");
+  const nq = chk.quadros.length;
+  const size = a.size || (nq <= 3 ? "1536x1024" : nq <= 6 ? (vertical ? "1024x1536" : "1536x1024") : "1024x1536");
   const quality = a.quality || "high";
 
   if (a.dry) {
@@ -202,12 +206,13 @@ async function main() {
 
   console.log(`
 CONFIRA AGORA, abrindo a imagem e olhando:
-  [ ] ${chk.quadros.length} quadros: ${chk.quadros.map((q) => pad(q.n)).join(", ")}
-  [ ] os tempos de cada quadro estão iguais aos da tabela do Take ${id.n}
+  [ ] ${chk.quadros.length} cartões: ${chk.quadros.map((q) => `P${pad(q.n)}`).join(", ")}, cada um com número, tempo e tipo de plano
+  [ ] os tempos estão iguais aos da tabela do Take ${id.n}
   [ ] as legendas estão sem erro de português e com acentos
   [ ] nenhum dado inventado: telefone, preço, nome, endereço
   [ ] cada desenho corresponde ao "O que se vê" da tabela
-Se algo falhar, encurte o prompt e rode de novo.`);
+  [ ] as pessoas e o cenário são os mesmos da folha do take 1
+Se algo falhar, ajuste o prompt e rode de novo.`);
 }
 
 main().catch((e) => fail(e.message));

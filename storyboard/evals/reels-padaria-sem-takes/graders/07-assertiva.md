@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Existe um prompt de imagem curto para cada take, com uma linha de desenho e legenda de 2 a 4 palavras por quadro
+Existe um prompt de imagem para cada take, no estilo de cartões: P01 com tempo e tipo de plano no cabeçalho, desenho detalhado a lápis e uma legenda curta escrita à mão dizendo o que acontece

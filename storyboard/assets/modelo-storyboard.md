@@ -10,7 +10,7 @@
 | Onde passa | <reels, TV, painel de LED…> |
 | Quem executa | <IA de vídeo · filmagem · os dois> |
 
-**Visual do vídeo:** <2 ou 3 frases que valem para todos os quadros. No realista: luz, hora, lente, cores e materiais. Nos outros estilos: o que `references/estilos.md` pede.>
+**Visual do vídeo:** <2 ou 3 frases que valem para todos os takes. No realista: luz, hora, lente, cores e materiais. Nos outros estilos: o que `references/estilos.md` pede.>
 
 **Som:** <uma frase, ou "sem som">
 
@@ -20,12 +20,23 @@
 
 ## Take 1 · <Nome do take> · 0s–<fim>s
 
-<Uma frase: o que este take resolve.>
+<Uma frase: o que este trecho resolve e como ele começa e termina, para emendar com o take vizinho.>
 
 | # | Tempo | O que se vê | Câmera | Texto / som | Passa para |
 |---|---|---|---|---|---|
 | 01 | 0s–3s | <frase curta> | <plano · ângulo · movimento> | <texto exato, som, ou —> | <corte · contínuo · fusão…> |
 | 02 | 3s–6s | … | … | … | … |
+
+**Prompt do take (IA)** · <duração do take>s · <formato>
+
+```
+<Style, in English, 1–3 sentences: look, light, lens, materials or line work. Repeat it in every take, because each take is generated on its own.>
+[0s–3s] <what happens, camera, how it moves into the next beat>
+[3s–6s] <…>  (as batidas contam a partir de 0 em cada take: o take 2 também começa em [0s–…])
+No text, no logos.
+```
+
+---
 
 ## Take 2 · <Nome do take> · <início>s–<fim>s
 
@@ -35,22 +46,17 @@
 |---|---|---|---|---|---|
 | 03 | … | … | … | … | … |
 
----
+**Prompt do take (IA)** · …
 
-## Prompts para IA
-
-**Bloco de estilo**, que vai no fim de cada prompt:
-`<bloco em inglês montado com references/estilos.md>`
-
-**01** · 3s · <duration and format>. <What happens>. <Camera>. <Light and setting>. No text, no logos.
-
-**02** · 3s · …
+```
+…
+```
 
 ---
 
-## Como gerar
+## Como usar
 
-1. Gere um clipe para cada prompt e junte o bloco de estilo no fim.
-2. Para manter o mesmo cenário, gere primeiro uma imagem do início do quadro e use o modo imagem para vídeo. Nas passagens "contínuo", use o último frame do clipe anterior como imagem de partida.
-3. Coloque textos e logo na edição.
-4. Monte na ordem dos números.
+- **Com IA de vídeo:** cada take é um clipe gerado sozinho. Envie a imagem do take (`takes/take-NN.png`), como referência de composição, junto com o prompt do take. Se a ferramenta gera menos tempo que o take, gere uma batida por vez, usando o último frame como imagem de partida da batida seguinte.
+- **Com filmagem:** a tabela é a decupagem. Cada linha é um plano a gravar.
+- **Emendas:** o último quadro de um take e o primeiro do seguinte foram pensados para se encaixar. Monte os takes na ordem.
+- **Textos e logo** entram na edição.
