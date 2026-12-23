@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-O .md é simples de ler: cada take é uma tabela curta (o que se vê, câmera, texto/som, passagem), com células de poucas palavras e sem parágrafos longos por quadro
+As cenas de cada take começam em 01, têm de 1 a 6 cenas, e os tempos encadeiam do início ao fim do take, no tempo do vídeo

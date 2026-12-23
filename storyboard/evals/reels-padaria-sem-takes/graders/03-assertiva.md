@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Os tempos dos quadros são encadeados, sem buraco nem sobreposição, e o último quadro termina exatamente na duração total pedida
+Cada take-NN.md tem título '# Take N · Nome · Xs–Ys', as linhas Formato e Estilo do resultado, a frase 'O que acontece', o bloco Realidade e 'A confirmar'

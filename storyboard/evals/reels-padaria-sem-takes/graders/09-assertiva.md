@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Nenhum dado factual da padaria foi inventado (preço, endereço, telefone, @ do Instagram); quando necessário aparece como pendência a confirmar
+O agente propôs a divisão em takes, com nome e intervalo, somando 30s, em formato 9:16

@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: reels-padaria-sem-takes
 expected_outcome: |
-  Propõe a divisão em takes por conta própria (pois o usuário pediu), vídeo vertical 9:16 de 30s, tempos fechando em 30s, quadros com ritmo de reels, prompts de vídeo por quadro, prompts de imagem por take com quadros verticais, e não inventa preço, endereço ou outros dados da padaria.
+  Um take-NN.md e um take-NN.png por take, sem PDF nem HTML; cenas de 01 a no máximo 6 por take, com tempos encadeados; Realidade e A confirmar preenchidos; prompt da imagem de uma linha só, batendo com as cenas; sem dado inventado; tudo numa execução só.

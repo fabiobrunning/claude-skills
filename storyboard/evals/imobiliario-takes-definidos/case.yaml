@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: imobiliario-takes-definidos
 expected_outcome: |
-  Storyboard em 3 takes nos intervalos pedidos (0-12, 12-32, 32-60), quadros numerados de forma contínua, tempos encadeados até 60s, cada quadro com enquadramento, ângulo, composição, movimento, transição e prompt de vídeo; usa os dados reais sem inventar outros; um prompt de imagem por take; tentativa de gerar a imagem de cada take ou aviso claro sobre a chave.
+  Um take-NN.md e um take-NN.png por take, sem PDF nem HTML; cenas de 01 a no máximo 6 por take, com tempos encadeados; Realidade e A confirmar preenchidos; prompt da imagem de uma linha só, batendo com as cenas; sem dado inventado; tudo numa execução só.

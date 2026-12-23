@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Cada take foi separado em takes/take-NN.md, um arquivo que funciona sozinho, com o cabeçalho do vídeo, a tabela e o prompt do take
+Os dados reais do apartamento (Torre E, unidade 802, 8º andar, 146,31 m², 107,02 m², 3 suítes) aparecem sem alteração e nenhum outro dado do imóvel foi inventado

@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-O estilo do resultado final está declarado e os prompts de vídeo o refletem (no realista: luz com direção ou hora, lente e materiais; no anime: traço e cel shading)
+Cada take-NN.md tem a seção 'Imagem do take' com um prompt que pede uma PNG, landscape sheet, 'Exactly N frames in one single row' com N igual ao número de cenas, e uma linha por cena com o mesmo tempo

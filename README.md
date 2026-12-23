@@ -4,7 +4,7 @@ Skills para agentes de IA, no formato aberto de Agent Skills: uma pasta com `SKI
 
 | Skill | O que faz |
 |---|---|
-| [`storyboard`](storyboard/) | Transforma uma ideia de vídeo em storyboard dividido em takes independentes. Cada take tem uma folha desenhada a lápis no ChatGPT, a partir de um prompt pronto para colar, com cartões P01, P02… (número, tempo, tipo de plano, desenho e uma frase escrita à mão), e um `.md` próprio com a tabela dos quadros e um prompt de vídeo com batidas cronometradas, no estilo escolhido (realista, 3D, anime, 2D ou motion graphics). |
+| [`storyboard`](storyboard/) | Transforma uma ideia de vídeo em storyboard dividido em takes independentes. Cada take tem uma linha de storyboard em PNG e um .md com a composição das cenas, com cartões P01, P02… (número, tempo, tipo de plano, desenho e uma frase escrita à mão), e um `.md` próprio com a tabela dos quadros e um prompt de vídeo com batidas cronometradas, no estilo escolhido (realista, 3D, anime, 2D ou motion graphics). |
 
 ## Como instalar
 
@@ -23,8 +23,7 @@ Para valer só em um projeto, copie para `.claude/skills/` dentro dele.
 
 ## Requisitos da skill storyboard
 
-- Node 18 ou mais novo, para os scripts.
-- Nenhuma chave de API. As folhas dos takes são desenhadas no ChatGPT: a skill prepara um prompt conferido para cada take, pronto para colar.
-- `validar.mjs` confere o `storyboard.md`. `separar-takes.mjs` grava um `takes/take-NN.md` por take, para enviar cada trecho sozinho.
-- `preparar-take.mjs` só libera o prompt de uma folha quando: o storyboard é válido; não há dado não confirmado; quadros, tempos e título batem com o `.md`; e a orientação da folha está certa. Com `--copiar`, o prompt vai para a área de transferência.
-- Testes: `node storyboard/scripts/teste-travas.mjs`.
+- Nenhuma chave de API. A skill roda numa execução só: para cada take entrega `take-NN.png` (uma linha de storyboard, uma cena por quadro) e `take-NN.md` (o comando de composição das cenas, que depois vira o prompt do vídeo). Só PNG e .md.
+- **No ChatGPT:** cole `storyboard/assets/instrucoes-chatgpt.md` nas instruções de um GPT personalizado ou de um projeto, e envie como conhecimento `assets/modelo-take.md`, `assets/exemplo-take.md` e `references/prompt-imagem.md`. O ChatGPT gera as imagens e os .md de todos os takes de uma vez.
+- **No Claude:** a skill escreve os `take-NN.md`; o prompt da imagem de cada take fica no próprio .md, para colar no ChatGPT.
+- Conferência opcional (Node 18+): `node storyboard/scripts/validar-take.mjs <pasta>`. Testes: `node storyboard/scripts/teste-travas.mjs`.

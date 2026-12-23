@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Cada take foi separado em takes/take-NN.md, um arquivo que funciona sozinho, com o cabeçalho do vídeo, a tabela e o prompt do take
+O Estilo do resultado é Anime, e a sequência segue o processo real do pão de fermentação natural (massa, fermentação, forno, pão pronto, alguém comendo) sem pular etapa
