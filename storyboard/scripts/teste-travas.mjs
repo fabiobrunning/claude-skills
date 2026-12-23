@@ -23,7 +23,8 @@ fs.mkdirSync(path.join(dir, "prompts"));
 const sb = path.join(dir, "storyboard.md");
 fs.copyFileSync(exemplo, sb);
 
-const BOM = `Professional advertising storyboard sheet, portrait sheet, clean black line-art sketches with light grey shading, confident loose pencil lines, accurate proportions, white background. Small title at the top: "TAKE 1 · 0s - 10s".
+const BOM = `Output: one single PNG image, not a PDF or document.
+Professional advertising storyboard sheet, portrait sheet, clean black line-art sketches with light grey shading, confident loose pencil lines, accurate proportions, white background. Small title at the top: "TAKE 1 · 0s - 10s".
 Exactly 7 frames in a grid of 3 columns and 3 rows, left to right, top to bottom (3, 3, then 1 centered), with white space between them. Each frame is a vertical 9:16 drawing with a thin black border. Under each frame, typed text in a simple dark grey font: the frame number and time in pink, then the description.
 Real-world facts: ceiling height 2.40 m; back wall 3.00 m wide, right side wall 5.00 m wide; order of work: metal tracks on floor and ceiling, then vertical steel studs every 0.60 m (6 on the back wall, 10 on the side wall), then gypsum boards of 1.20 x 1.80 m screwed on HORIZONTALLY in two rows of 1.20 m height, with one straight horizontal seam at 1.20 m from the floor; each back-wall row is one full board plus a 1.20 m cut piece, each side-wall row is two full boards plus a 1.40 m piece; then a drywall ceiling on a steel grid; then taped seams. Boards are always fixed to studs, never floating.
 Setting: the same empty room in every frame, same fixed camera at eye level looking at the corner between the back wall and the right side wall, bare concrete floor, daylight from a window on the left.
@@ -72,12 +73,14 @@ caso("trava 3: recusa quadro faltando", node(preparar, [prompt("take-01.txt", BO
 caso("trava 3: recusa título com tempo errado", node(preparar, [prompt("take-01.txt", BOM.replace("TAKE 1 · 0s - 10s", "TAKE 1 · 0s - 12s"))]), false, "o título diz");
 
 caso("trava 5: recusa prompt sem a realidade", node(preparar, [prompt("take-01.txt", BOM.replace(/^Real-world facts:.*$/m, ""))]), false, "Real-world facts");
+caso("trava 6: recusa prompt que não pede PNG", node(preparar, [prompt("take-01.txt", BOM.replace(/^Output:.*$/m, ""))]), false, "PNG");
 caso("trava 4: recusa orientação errada", node(preparar, [prompt("take-01.txt", BOM.replace("portrait sheet", "landscape sheet"))]), false, 'pedem "portrait sheet"');
 caso("trava 4: recusa orientação ausente", node(preparar, [prompt("take-01.txt", BOM.replace("portrait sheet, ", ""))]), false, "não diz a orientação");
 
 caso("aviso: legenda longa não recusa", node(preparar, [prompt("take-01.txt", BOM.replace("do fundo para a frente.", "do fundo para a frente, placa por placa, devagar, com a estrutura metálica aparecendo antes e cada placa parafusada no lugar, até chegar bem perto da câmera, que continua parada o tempo todo."))]), true, "AVISO: a legenda");
 
-const t2prompt = `Use the attached sheet only as a style reference: same drawing style, layout and caption typography. New content below.
+const t2prompt = `Output: one single PNG image, not a PDF or document.
+Use the attached sheet only as a style reference: same drawing style, layout and caption typography. New content below.
 Professional advertising storyboard sheet, landscape sheet, clean black line-art sketches with light grey shading, confident loose pencil lines, white background. Small title at the top: "TAKE 2 · 10s - 15s".
 Exactly 2 frames in one row, left to right, with white space between them. Each frame is a vertical 9:16 drawing with a thin black border. Under each frame, typed text in a simple dark grey font: the frame number and time in pink, then the description; a second line with a pink italic label.
 Real-world facts: the route goes 600 m up the right road to the overpass, makes a U-turn, then 1 km down the opposite frontage road to the store; the diagram is not to scale.

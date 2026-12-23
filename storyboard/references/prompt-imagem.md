@@ -25,6 +25,7 @@ Tudo isso vem do bloco **Realidade** do `storyboard.md` e entra no prompt numa l
 
 ## Regras do prompt
 
+- **A saída é uma imagem PNG.** O prompt abre com `Output: one single PNG image, not a PDF or document.` O `preparar-take.mjs` recusa sem essa linha.
 - Escreva em inglês, com os textos da imagem entre aspas e em português. O modelo segue melhor o layout em inglês e copia literalmente o que está entre aspas.
 - **Uma linha por quadro**, no formato fixo abaixo. O `preparar-take.mjs` compara números e tempos com a tabela do .md e se recusa a liberar o prompt se não baterem.
 - **A legenda tem 1 ou 2 frases, com até 35 palavras.** Ela sai do "O que se vê", da "Câmera" e do "Passa para" da tabela.
@@ -34,6 +35,7 @@ Tudo isso vem do bloco **Realidade** do `storyboard.md` e entra no prompt numa l
 ## Modelo
 
 ```
+Output: one single PNG image, not a PDF or document.
 Professional advertising storyboard sheet, <portrait sheet | landscape sheet>, clean black line-art sketches with light grey shading, confident loose lines, accurate proportions, white background. Small title at the top: "TAKE <N> · <início>s - <fim>s".
 Exactly <Q> frames in a grid of <colunas> columns and <linhas> rows, left to right, top to bottom, with white space between them. Each frame is a <horizontal 16:9 | vertical 9:16> drawing with a thin black border. Under each frame, typed text in a simple dark grey font: the frame number and time in pink, then the description; an optional second line with a pink italic label.
 Real-world facts: <medidas, quantidades e ordem de montagem, em inglês, iguais ao bloco Realidade>.

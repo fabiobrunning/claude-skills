@@ -9,7 +9,7 @@ O storyboard tira a ideia da cabeça de quem a teve e a coloca numa forma que ou
 
 **Cada take é um trecho de vídeo independente.** Se a pessoa define 3 takes de 10 s, saem três storyboards separados: 0–10 s, 10–20 s e 20–30 s. Eles nunca se juntam numa folha só, porque cada take vai ser gerado ou filmado separadamente e enviado sozinho. Por isso cada take carrega tudo o que precisa: a folha desenhada e um texto com todas as informações.
 
-Para cada take saem duas entregas, que se completam:
+Para cada take saem duas entregas, que se completam. **São só dois formatos: a imagem em `.png` e o texto em `.md`.** Nada de PDF, HTML, Word ou slides: o `.png` vai direto para a IA de vídeo como referência, e o `.md` se cola em qualquer ferramenta.
 
 1. **A folha do take** (`takes/take-NN.png`). É um storyboard de agência, gerado no ChatGPT com o prompt que a skill prepara: quadros em traço limpo de lápis, em grade, com o número e o tempo (`01. [0s–1,5s]`) e 1 ou 2 frases embaixo de cada um, dizendo o plano, o que acontece e como passa para o próximo.
 
@@ -125,7 +125,8 @@ O script só libera o prompt quando:
 2. não há dado não confirmado (`[CONFIRMAR…]`, `[TELEFONE]`…);
 3. os quadros, os tempos e o título batem com o take no .md, sem faltar nenhum quadro;
 4. a orientação da folha bate com a grade;
-5. o prompt carrega a linha `Real-world facts:`, quando o storyboard tem Realidade.
+5. o prompt carrega a linha `Real-world facts:`, quando o storyboard tem Realidade;
+6. o prompt pede uma imagem PNG (`Output: one single PNG image`).
 
 Ele avisa quando uma legenda passa de 35 palavras. Quando recusar, corrija o que foi apontado. Não entregue um prompt que o script recusou.
 
@@ -134,7 +135,7 @@ Com `--copiar`, o prompt vai para a área de transferência. O script também im
 1. Abra uma conversa nova.
 2. Do take 2 em diante, anexe a folha do take 1 (`takes/take-01.png`), para manter o traço, as pessoas e o cenário.
 3. Cole o prompt e envie.
-4. Baixe a imagem e salve como `takes/take-NN.png`.
+4. Baixe a imagem **em PNG** e salve como `takes/take-NN.png`. Se o ChatGPT oferecer PDF ou documento, recuse e peça "só a imagem PNG".
 
 Se a pessoa enviou um logo que aparece no vídeo, diga a ela para anexar o arquivo também.
 

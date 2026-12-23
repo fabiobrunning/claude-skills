@@ -11,6 +11,7 @@
  *   3. Os quadros (números e tempos) e o título precisam bater com o take no .md.
  *   4. A orientação da folha precisa bater com a grade (retrato ou paisagem).
  *   5. Se o storyboard tem Realidade (medidas, montagem), o prompt precisa da linha "Real-world facts:".
+ *   6. O prompt precisa pedir uma imagem PNG (nunca PDF ou documento).
  * Avisos: legenda com mais de 35 palavras.
  *
  * --copiar põe o prompt na área de transferência (pbcopy no Mac, clip no Windows,
@@ -57,6 +58,9 @@ const chk = checarPromptImagem(prompt, take, id.parte, { realidadeAplica: sb.rea
 for (const w of chk.avisos) console.log(`AVISO: ${w}`);
 if (chk.erros.length) fail(`o prompt da folha do Take ${id.n} não bate com o storyboard.md:\n  - ${chk.erros.join("\n  - ")}`);
 
+// Trava 6: a saída é PNG, nunca PDF ou documento
+if (!/output:\s*one single png image/i.test(prompt)) fail('o prompt precisa começar com "Output: one single PNG image, not a PDF or document." A folha é sempre uma imagem PNG.');
+
 // Trava 4: orientação da folha pela grade (references/prompt-imagem.md)
 const vertical = /9\s*:\s*16/.test(sb.formato || "");
 const nq = chk.quadros.length;
@@ -84,7 +88,7 @@ Take ${id.n} · ${nq} quadros (${chk.quadros.map((q) => pad(q.n)).join(", ")}) �
 No ChatGPT:
   1. Abra uma conversa nova.${id.n > 1 ? `\n  2. Anexe a folha do take 1 (takes/take-01.png), para manter o traço, as pessoas e o cenário.` : ""}
   ${id.n > 1 ? "3" : "2"}. Cole o prompt e envie.
-  ${id.n > 1 ? "4" : "3"}. Baixe a imagem e salve como takes/${nome}.png.
+  ${id.n > 1 ? "4" : "3"}. Baixe a imagem em PNG (se oferecer PDF, peça "só a imagem PNG") e salve como takes/${nome}.png.
 
 Depois confira:
   [ ] ${nq} quadros, cada um com número, tempo e descrição embaixo
